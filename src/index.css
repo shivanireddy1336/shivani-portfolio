@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { @apply bg-white font-sans text-ink antialiased dark:bg-slate-950 dark:text-slate-100; }
+h1, h2, h3 { @apply font-display; }
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500; }
+  .btn-primary { @apply btn bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm hover:brightness-110; }
+  .btn-ghost { @apply btn border border-slate-300 hover:border-indigo-500 hover:text-indigo-600 dark:border-slate-700 dark:hover:border-indigo-400 dark:hover:text-indigo-300; }
+  .btn-disabled { @apply btn cursor-not-allowed border border-dashed border-slate-300 text-slate-400 dark:border-slate-700 dark:text-slate-500; }
+  .badge { @apply rounded-md bg-indigo-50 px-2.5 py-1 text-sm font-medium text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-200; }
+  .input { @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 dark:border-slate-700 dark:bg-slate-900; }
+  .muted { @apply text-slate-600 dark:text-slate-400; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+::selection { background: rgb(99 102 241 / 0.25); }
+.bg-grid { background-image: radial-gradient(rgb(100 116 139 / 0.18) 1px, transparent 1px); background-size: 24px 24px; }
+.dark .bg-grid { background-image: radial-gradient(rgb(148 163 184 / 0.12) 1px, transparent 1px); }
+.skip-link { position: absolute; left: -9999px; top: 0.5rem; z-index: 100; border-radius: 0.5rem; background: #4f46e5; color: #fff; padding: 0.5rem 1rem; }
+.skip-link:focus { left: 0.5rem; }
